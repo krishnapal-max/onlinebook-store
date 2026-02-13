@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BookStore - Online Book Store</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #f5f5f5; }
+    .header { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 20px 40px; display: flex; justify-content: space-between; align-items: center; }
+    .logo { font-size: 28px; font-weight: bold; }
+    .nav { display: flex; gap: 30px; }
+    .nav a { color: white; text-decoration: none; font-size: 16px; }
+    .hero { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 80px 40px; text-align: center; }
+    .hero h1 { font-size: 48px; margin-bottom: 20px; }
+    .hero p { font-size: 20px; margin-bottom: 30px; opacity: 0.9; }
+    .search-box { max-width: 600px; margin: 0 auto; }
+    .search-box input { width: 100%; padding: 18px 25px; border-radius: 50px; border: none; font-size: 18px; box-shadow: 0 10px 40px rgba(0,0,0,0.2); }
+    .categories { padding: 60px 40px; max-width: 1400px; margin: 0 auto; }
+    .section-title { font-size: 32px; color: #333; margin-bottom: 40px; text-align: center; }
+    .category-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 25px; }
+    .category-card { background: white; padding: 30px; border-radius: 16px; text-align: center; cursor: pointer; transition: all 0.3s; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+    .category-card:hover { transform: translateY(-5px); box-shadow: 0 8px 25px rgba(0,0,0,0.15); }
+    .category-icon { font-size: 48px; margin-bottom: 15px; }
+    .category-name { font-size: 18px; font-weight: 600; color: #333; }
+    .books-section { padding: 60px 40px; background: white; }
+    .books-container { max-width: 1400px; margin: 0 auto; }
+    .books-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 30px; }
+    .book-card { background: white; border-radius: 16px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.1); transition: all 0.3s; }
+    .book-card:hover { transform: translateY(-5px); box-shadow: 0 8px 25px rgba(0,0,0,0.15); }
+    .book-cover { width: 100%; height: 320px; object-fit: cover; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); display: flex; align-items: center; justify-content: center; color: white; font-size: 72px; }
+    .book-info { padding: 20px; }
+    .book-title { font-size: 18px; font-weight: 600; color: #333; margin-bottom: 8px; }
+    .book-author { color: #666; margin-bottom: 12px; }
+    .book-price { font-size: 22px; font-weight: bold; color: #667eea; }
+    .features { padding: 60px 40px; background: #f9f9f9; }
+    .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px; max-width: 1200px; margin: 0 auto; }
+    .feature-card { text-align: center; padding: 30px; }
+    .feature-icon { font-size: 48px; margin-bottom: 15px; }
+    .feature-title { font-size: 20px; font-weight: 600; margin-bottom: 10px; }
+    .feature-desc { color: #666; }
+    .footer { background: #333; color: white; padding: 40px; text-align: center; }
+    .btn { display: inline-block; padding: 12px 30px; border-radius: 25px; text-decoration: none; font-weight: 600; transition: all 0.3s; }
+    .btn-primary { background: white; color: #667eea; }
+    .btn-secondary { background: #667eea; color: white; }
+    .btn:hover { transform: translateY(-2px); }
+    .loading { text-align: center; padding: 40px; color: #666; }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="logo">📚 BookStore</div>
+    <nav class="nav">
+      <a href="/">Home</a>
+      <a href="/books">Books</a>
+      <a href="/login">Login</a>
+      <a href="/admin/login">Admin</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h1>Discover Your Next Great Read</h1>
+    <p>Explore our collection of books across various categories</p>
+    <div class="search-box">
+      <input type="text" placeholder="Search by title, author, or category..." id="searchInput">
+    </div>
+  </section>
+
+  <section class="categories">
+    <h2 class="section-title">Browse by Category</h2>
+    <div class="category-grid">
+      <div class="category-card" onclick="filterBooks('Fiction')">
+        <div class="category-icon">📖</div>
+        <div class="category-name">Fiction</div>
+      </div>
+      <div class="category-card" onclick="filterBooks('Science Fiction')">
+        <div class="category-icon">🚀</div>
+        <div class="category-name">Sci-Fi</div>
+      </div>
+      <div class="category-card" onclick="filterBooks('Fantasy')">
+        <div class="category-icon">🧙</div>
+        <div class="category-name">Fantasy</div>
+      </div>
+      <div class="category-card" onclick="filterBooks('Mystery')">
+        <div class="category-icon">🔍</div>
+        <div class="category-name">Mystery</div>
+      </div>
+      <div class="category-card" onclick="filterBooks('Romance')">
+        <div class="category-icon">💕</div>
+        <div class="category-name">Romance</div>
+      </div>
+      <div class="category-card" onclick="filterBooks('Technology')">
+        <div class="category-icon">💻</div>
+        <div class="category-name">Technology</div>
+      </div>
+      <div class="category-card" onclick="filterBooks('Business')">
+        <div class="category-icon">📈</div>
+        <div class="category-name">Business</div>
+      </div>
+      <div class="category-card" onclick="filterBooks('Self-Help')">
+        <div class="category-icon">🌟</div>
+        <div class="category-name">Self-Help</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="books-section">
+    <div class="books-container">
+      <h2 class="section-title">Featured Books</h2>
+      <div class="books-grid" id="booksGrid">
+        <div class="loading">Loading books...</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="features">
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">🚚</div>
+        <h3 class="feature-title">Free Shipping</h3>
+        <p class="feature-desc">Free shipping on orders over $50</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">⭐</div>
+        <h3 class="feature-title">Quality Books</h3>
+        <p class="feature-desc">Wide collection of bestsellers</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🔒</div>
+        <h3 class="feature-title">Secure Payment</h3>
+        <p class="feature-desc">100% secure payment processing</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📞</div>
+        <h3 class="feature-title">24/7 Support</h3>
+        <p class="feature-desc">Round the clock customer support</p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p>&copy; 2024 BookStore. All rights reserved.</p>
+  </footer>
+
+  <script>
+    // Demo books data
+    const demoBooks = [
+      { id: 1, title: "The Great Gatsby", author: "F. Scott Fitzgerald", price: 12.99, category: "Fiction", cover: "📗" },
+      { id: 2, title: "1984", author: "George Orwell", price: 14.99, category: "Fiction", cover: "📕" },
+      { id: 3, title: "Dune", author: "Frank Herbert", price: 18.99, category: "Science Fiction", cover: "📘" },
+      { id: 4, title: "The Hobbit", author: "J.R.R. Tolkien", price: 15.99, category: "Fantasy", cover: "📙" },
+      { id: 5, title: "Gone Girl", author: "Gillian Flynn", price: 13.99, category: "Mystery", cover: "📓" },
+      { id: 6, title: "Pride and Prejudice", author: "Jane Austen", price: 11.99, category: "Romance", cover: "📔" },
+      { id: 7, title: "Clean Code", author: "Robert Martin", price: 39.99, category: "Technology", cover: "📱" },
+      { id: 8, title: "Rich Dad Poor Dad", author: "Robert Kiyosaki", price: 16.99, category: "Business", cover: "📊" },
+      { id: 9, title: "Atomic Habits", author: "James Clear", price: 17.99, category: "Self-Help", cover: "📈" },
+      { id: 10, title: "To Kill a Mockingbird", author: "Harper Lee", price: 12.99, category: "Fiction", cover: "📗" },
+      { id: 11, title: "Brave New World", author: "Aldous Huxley", price: 13.99, category: "Science Fiction", cover: "📕" },
+      { id: 12, title: "Harry Potter", author: "J.K. Rowling", price: 19.99, category: "Fantasy", cover: "📘" }
+    ];
+
+    function displayBooks(books) {
+      const grid = document.getElementById('booksGrid');
+      if (books.length === 0) {
+        grid.innerHTML = '<div class="loading">No books found matching your criteria.</div>';
+        return;
+      }
+      grid.innerHTML = books.map(book => `
+        <div class="book-card" onclick="window.location.href='/book/${book.id}'">
+          <div class="book-cover">${book.cover}</div>
+          <div class="book-info">
+            <div class="book-title">${book.title}</div>
+            <div class="book-author">by ${book.author}</div>
+            <div class="book-price">$${book.price.toFixed(2)}</div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function filterBooks(category) {
+      const filtered = demoBooks.filter(book => book.category === category);
+      displayBooks(filtered);
+    }
+
+    document.getElementById('searchInput').addEventListener('keyup', function(e) {
+      const search = e.target.value.toLowerCase();
+      const filtered = demoBooks.filter(book => 
+        book.title.toLowerCase().includes(search) || 
+        book.author.toLowerCase().includes(search) ||
+        book.category.toLowerCase().includes(search)
+      );
+      displayBooks(filtered);
+    });
+
+    // Initial load
+    displayBooks(demoBooks);
+  </script>
+</body>
+</html>
+

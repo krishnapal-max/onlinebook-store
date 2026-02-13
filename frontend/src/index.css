@@ -1,0 +1,120 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom styles */
+@layer base {
+  body {
+    @apply font-sans text-gray-800 bg-gray-50;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply px-4 py-2 rounded-lg font-medium transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2;
+  }
+  
+  .btn-primary {
+    @apply bg-primary-600 text-white hover:bg-primary-700 focus:ring-primary-500;
+  }
+  
+  .btn-secondary {
+    @apply bg-gray-200 text-gray-800 hover:bg-gray-300 focus:ring-gray-500;
+  }
+  
+  .btn-accent {
+    @apply bg-accent-600 text-white hover:bg-accent-700 focus:ring-accent-500;
+  }
+  
+  .btn-danger {
+    @apply bg-red-600 text-white hover:bg-red-700 focus:ring-red-500;
+  }
+  
+  .input {
+    @apply w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-all duration-200;
+  }
+  
+  .card {
+    @apply bg-white rounded-xl shadow-md hover:shadow-lg transition-shadow duration-300 overflow-hidden;
+  }
+  
+  .badge {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+  }
+}
+
+/* Scrollbar styles */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #a1a1a1;
+}
+
+/* Rating stars animation */
+.star-rating {
+  @apply flex space-x-1;
+}
+
+.star {
+  @apply cursor-pointer text-gray-300 transition-colors duration-150;
+}
+
+.star.filled {
+  @apply text-yellow-400;
+}
+
+.star:hover {
+  @apply text-yellow-400;
+}
+
+/* Loading spinner */
+.spinner {
+  @apply animate-spin h-8 w-8 border-4 border-primary-200 border-t-primary-600 rounded-full;
+}
+
+/* Price tag */
+.price-tag {
+  @apply text-xl font-bold text-primary-600;
+}
+
+/* Category tag */
+.category-tag {
+  @apply inline-block bg-primary-100 text-primary-800 text-xs px-2 py-1 rounded-full;
+}
+
+/* Admin sidebar */
+.admin-sidebar {
+  @apply fixed left-0 top-0 h-full w-64 bg-gray-900 text-white shadow-xl;
+}
+
+.admin-content {
+  @apply ml-64 min-h-screen bg-gray-100;
+}
+
+/* Book card hover effects */
+.book-card {
+  @apply card transform hover:-translate-y-1 hover:shadow-xl transition-all duration-300;
+}
+
+/* Navbar shadow */
+.navbar {
+  @apply shadow-md sticky top-0 z-50 bg-white;
+}
+
+/* Footer */
+.footer {
+  @apply bg-gray-900 text-white py-12 mt-auto;
+}
+
